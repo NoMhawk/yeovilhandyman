@@ -369,8 +369,8 @@ ${contactSection()}`;
 
 // ---------- Home ----------
 function homePage() {
-  const title = 'Carpentry, Building Work and Odd Jobs in Yeovil | Yeovil Handyman';
-  const description = `Gary has been a builder for 25 years. Carpentry, small building jobs and odd jobs for homes within 30 minutes of Yeovil. ${SITE.hourly} an hour or ${SITE.daily} a day. Free quotes.`;
+  const title = 'Handyman in Yeovil: Carpentry, Building Work and Odd Jobs';
+  const description = `Gary, a builder for 25 years, does carpentry, building work and odd jobs within 30 minutes of Yeovil. ${SITE.hourly} an hour or ${SITE.daily} a day. Free quotes.`;
   const body = `    <section class="hero">
       <div class="wrap">
         <div>
