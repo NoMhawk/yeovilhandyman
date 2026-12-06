@@ -285,3 +285,20 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
 .about .ticks { margin-top: 18px; }
 @media (max-width: 899px) { .about-art { display: none; } }
 .hero-art svg, .about-art svg { width: 100%; height: auto; }
+
+/* Form hint under a label */
+.contact-form .hint { font-size: 0.92rem; color: var(--muted); margin: 0 0 8px; }
+
+/* "Get a free quote" bar that stays at the bottom of the screen on phones.
+   Hidden until app.js shows it, and hidden again near the top of the page and at the form. */
+.quote-bar { display: none; }
+@media (max-width: 959px) {
+	.quote-bar {
+		display: block; position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 900;
+		text-align: center; font-size: 1.1rem; padding: 16px; box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+		transform: translateY(150%); transition: transform 0.25s ease; visibility: hidden;
+	}
+	.quote-bar.show { transform: none; visibility: visible; }
+	body:has(.quote-bar) .site-footer { padding-bottom: 100px; }
+}
+@media (prefers-reduced-motion: reduce) { .quote-bar { transition: none; } }

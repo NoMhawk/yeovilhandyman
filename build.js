@@ -142,7 +142,8 @@ function contactSection(heading = 'Get a free quote') {
     <div class="wrap contact-wrap">
       <div>
         <h2>${heading}</h2>
-        <p>Tell us what you need doing and where you are. Gary will get back to you by email.</p>
+        <p>Tell us what you need doing and where you are. Gary will reply by email as soon as he can, usually within 24 hours.</p>
+        <p>Got photos of the job? Send them when Gary replies. They help him give you a firmer price.</p>
         <p><strong>${SITE.hourly} an hour or ${SITE.daily} a day.</strong> Quotes are free.</p>
         <p>Prefer email? Write to <a href="mailto:${SITE.email}">${SITE.email}</a></p>
       </div>
@@ -166,7 +167,8 @@ function contactSection(heading = 'Get a free quote') {
         </div>
         <div class="form-row form-row-wide">
           <label for="f-message">What do you need doing?</label>
-          <textarea id="f-message" name="message" rows="6" required></textarea>
+          <p class="hint" id="f-message-hint">For example: "Two doors upstairs are sticking, and I'd like a shelf put up in the alcove."</p>
+          <textarea id="f-message" name="message" rows="6" required aria-describedby="f-message-hint"></textarea>
         </div>
         <p class="form-note form-row-wide">We only use your details to reply to your enquiry. See our <a href="/privacy/">privacy notice</a>.</p>
         <button type="submit" class="btn form-row-wide">Send enquiry</button>
@@ -230,7 +232,7 @@ ${header(urlPath)}
   <main id="main">
 ${body}
   </main>
-${footer()}
+${body.includes('id="contact"') ? '  <a class="btn quote-bar" href="#contact">Get a free quote</a>\n' : ''}${footer()}
 </body>
 </html>
 `;
@@ -245,7 +247,7 @@ const priceBoxes = () => `<div class="prices">
         <p class="price-note">Smaller jobs are charged by the hour. Bigger jobs by the day. Quotes are free.</p>`;
 const steps = () => `<ol class="steps">
           <li><h3>Tell us about the job</h3><p>Use the form below. A few lines on what needs doing and where you are is plenty.</p></li>
-          <li><h3>Get a free quote</h3><p>Gary gets back to you by email to talk it through and give you a price.</p></li>
+          <li><h3>Get a free quote</h3><p>Gary replies by email, usually within 24 hours, to talk it through and give you a price.</p></li>
           <li><h3>Job done</h3><p>Gary does the work at ${SITE.hourly} an hour or ${SITE.daily} a day, whichever suits the job.</p></li>
         </ol>`;
 const jobCard = (key, h, p) => `<div class="job"><div class="art">${ART[key]}</div><div class="txt"><h3>${h}</h3><p>${p}</p></div></div>`;
@@ -401,28 +403,6 @@ ${SERVICES.map((s) => `          <div class="card">${ICON[s.icon]}<h3>${s.nav}</
       </div>
     </section>
 
-    <section class="section section-alt">
-      <div class="wrap">
-        <h2>The kind of jobs we take on</h2>
-        <div class="grid grid-4">
-          ${jobCard('door', 'Doors and woodwork', 'New doors, skirting, frames and sticking doors.')}
-          ${jobCard('shelves', 'Shelves and storage', 'Alcove shelves, cupboards and boxing in.')}
-          ${jobCard('bricks', 'Brickwork and repairs', 'Repointing, small walls and patching up.')}
-          ${jobCard('shed', 'Sheds, fences and gates', 'Garden woodwork, built or repaired.')}
-          ${jobCard('kitchen', 'Kitchen woodwork', 'Cupboard doors and worktops replaced.')}
-          ${jobCard('studwall', 'Small alterations', 'Stud walls and making good.')}
-          ${jobCard('flatpack', 'Flat-pack', 'Furniture built and fixed in place.')}
-          ${jobCard('repairs', 'Odd jobs', 'The list of jobs you never get round to.')}
-        </div>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="wrap">
-        <h2>Simple prices</h2>
-        ${priceBoxes()}
-      </div>
-    </section>
 
     <section class="section section-alt">
       <div class="wrap about">
@@ -461,7 +441,7 @@ ${SERVICES.map((s) => `          <div class="card">${ICON[s.icon]}<h3>${s.nav}</
           <details><summary>Who does the work?</summary><div><p>Gary, our main contractor. He has been a builder for 25 years.</p></div></details>
           <details><summary>Where do you cover?</summary><div><p>Homes within about 30 minutes of Yeovil. <a href="/areas/">See the areas we cover</a>.</p></div></details>
           <details><summary>Do you do other jobs too?</summary><div><p>Our focus is carpentry, building work and odd jobs. If you need something else doing, ask. Gary can turn his hand to most things.</p></div></details>
-          <details><summary>How do I get in touch?</summary><div><p>Use the form below or email <a href="mailto:${SITE.email}">${SITE.email}</a>. Gary will get back to you by email.</p></div></details>
+          <details><summary>How do I get in touch?</summary><div><p>Use the form below or email <a href="mailto:${SITE.email}">${SITE.email}</a>. Gary will reply by email as soon as he can, usually within 24 hours.</p></div></details>
         </div>
       </div>
     </section>
@@ -556,7 +536,8 @@ const thankYou = textPage({
   urlPath: '/thank-you/', title: 'Thank you | Yeovil Handyman', noindex: true,
   description: 'Thank you for your enquiry to Yeovil Handyman.',
   inner: `      <h1>Thank you</h1>
-      <p>We've received your enquiry. Gary will get back to you by email.</p>
+      <p>We've received your enquiry. Gary will reply by email as soon as he can, usually within 24 hours.</p>
+      <p>If you have photos of the job, you can send them when you reply to Gary's email.</p>
       <p><a href="/">Back to the home page</a></p>`,
 });
 
