@@ -5,7 +5,7 @@ Website for Yeovil Handyman, Yeovil, Somerset. Live at **https://yeovilhandyman.
 ## The business (from Rich, 28 Nov 2026)
 - **Focus: carpentry, building work and odd jobs.** Don't target painting and decorating, plumbing or electrics. The FAQ says Gary can turn his hand to most things if asked.
 - **Gary** is the main contractor and has been a builder for 25 years.
-- **Prices: £40 an hour or £300 a day.** Quotes are free. Materials policy not given: don't state one.
+- **Prices: £40 an hour or £250 a day.** Quotes are free. (Day rate changed from £300 to £250 on 7 Dec 2026, at Rich's request.) Materials policy not given: don't state one.
 - **Area:** within about 30 minutes of Yeovil (the town list is in `build.js`).
 - **No phone number** (cold calls). Contact is the web form plus web@yeovilhandyman.com.
 - **No real job photos and no reviews yet.** Never invent either. The job pictures are line drawings, not photos.

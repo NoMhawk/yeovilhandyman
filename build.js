@@ -13,7 +13,7 @@ const SITE = {
   email: 'web@yeovilhandyman.com',
   web3formsKey: '97cf17ff-3743-4381-8904-7abdcceeb277', // public form key, not a secret
   hourly: '£40',
-  daily: '£300',
+  daily: '£250',
 };
 const OUT = path.join(__dirname, 'site');
 // Version stamps so browsers fetch a fresh copy whenever style.css or app.js changes
