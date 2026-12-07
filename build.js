@@ -27,7 +27,7 @@ const JS = `/app.js?v=${ver('app.js')}`;
 const TOWNS = {
   Somerset: ['Yeovil', 'Martock', 'Ilchester', 'Stoke-sub-Hamdon', 'Montacute', 'East Coker', 'West Coker',
     'Crewkerne', 'South Petherton', 'Somerton', 'Langport', 'Queen Camel', 'Sparkford', 'Castle Cary',
-    'Templecombe', 'Wincanton'],
+    'Templecombe', 'Henstridge', 'Wincanton'],
   Dorset: ['Sherborne', 'Milborne Port', 'Bradford Abbas', 'Yetminster', 'Beaminster'],
 };
 const ALL_TOWNS = [...TOWNS.Somerset, ...TOWNS.Dorset];
@@ -120,6 +120,12 @@ function footer() {
             <li><a href="/carpentry/">Carpentry</a></li>
             <li><a href="/building-work/">Building work</a></li>
             <li><a href="/odd-jobs/">Odd jobs</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Towns</h2>
+          <ul>
+            ${TOWN_PAGE_NAMES.map((t) => `<li><a href="/areas/${townSlug(t)}/">${t}</a></li>`).join('\n            ')}
           </ul>
         </div>
         <div>
@@ -239,7 +245,10 @@ ${body.includes('id="contact"') ? '  <a class="btn quote-bar" href="#contact">Ge
 }
 
 const ticks = (items, cols = true) => `<ul class="ticks${cols ? ' cols' : ''}">\n${items.map((i) => `          <li>${i}</li>`).join('\n')}\n        </ul>`;
-const towns = (list) => `<ul class="towns">${list.map((t) => `<li>${t}</li>`).join('')}</ul>`;
+// Town names link to their own page when they have one (see TOWN_PAGES below).
+const townSlug = (t) => t.toLowerCase().replace(/[^a-z]+/g, '-');
+const towns = (list) => `<ul class="towns">${list.map((t) => TOWN_PAGE_NAMES.includes(t)
+  ? `<li><a href="/areas/${townSlug(t)}/">${t}</a></li>` : `<li>${t}</li>`).join('')}</ul>`;
 const priceBoxes = () => `<div class="prices">
           <div class="price"><div class="amount">${SITE.hourly}</div><div class="per">per hour</div></div>
           <div class="price"><div class="amount">${SITE.daily}</div><div class="per">per day</div></div>
@@ -258,8 +267,8 @@ const SERVICES = [
   {
     slug: 'carpentry', nav: 'Carpentry', icon: 'carpentry',
     title: 'Carpenter in Yeovil: Doors, Shelving, Sheds and More | Yeovil Handyman',
-    description: `Carpentry in Yeovil by Gary, a builder for 25 years. Doors, skirting, shelving, cupboards, sheds, gates and fence repairs. ${SITE.hourly} an hour or ${SITE.daily} a day.`,
-    h1: 'Carpentry in Yeovil',
+    description: `Carpenter in Yeovil: carpentry by Gary, a builder for 25 years. Doors, skirting, shelving, cupboards, sheds, gates and fence repairs. ${SITE.hourly} an hour or ${SITE.daily} a day.`,
+    h1: 'Carpenter in Yeovil',
     lead: 'Doors, shelves, cupboards, sheds and gates, done properly by a builder with 25 years of experience.',
     card: 'Doors, skirting, shelving, cupboards, sheds, gates and fence repairs.',
     jobs: ['Hanging new internal doors and fixing doors that stick', 'Fitting skirting boards, architrave and door frames',
@@ -274,9 +283,9 @@ const SERVICES = [
   },
   {
     slug: 'building-work', nav: 'Building work', icon: 'building',
-    title: 'Builder in Yeovil for Small Building Jobs and Repairs | Yeovil Handyman',
+    title: 'Builder in Yeovil: Small Building Jobs, Repairs and Home Improvements',
     description: `Small building jobs and repairs in Yeovil by Gary, a builder for 25 years. Brickwork, walls, paths, plaster patching and home improvements. ${SITE.hourly} an hour or ${SITE.daily} a day.`,
-    h1: 'Building work in Yeovil',
+    h1: 'Building work and home improvements in Yeovil',
     lead: 'Small building jobs, repairs and home improvements, from a builder with 25 years of experience.',
     card: 'Brickwork repairs, garden walls, paths, plaster patching and small alterations.',
     jobs: ['Brickwork repairs and repointing', 'Small garden walls', 'Patio and path repairs', 'Concrete bases for sheds',
@@ -352,7 +361,7 @@ function servicePage(s) {
         <h2>Questions</h2>
         <div class="faq">
           ${s.faq.map(([q, a]) => `<details><summary>${q}</summary><div><p>${a}</p></div></details>`).join('\n          ')}
-          <details><summary>Where do you cover?</summary><div><p>Homes within about 30 minutes of Yeovil, including Sherborne, Martock, Crewkerne, Somerton and Castle Cary. <a href="/areas/">See all the areas we cover</a>.</p></div></details>
+          <details><summary>Where do you cover?</summary><div><p>Homes within about 30 minutes of Yeovil, including <a href="/areas/sherborne/">Sherborne</a>, <a href="/areas/castle-cary/">Castle Cary</a>, <a href="/areas/somerton/">Somerton</a>, <a href="/areas/henstridge/">Henstridge</a>, Martock and Crewkerne. <a href="/areas/">See all the areas we cover</a>.</p></div></details>
         </div>
         <p style="margin-top:24px">Also see: ${others.map((o) => `<a href="/${o.slug}/">${o.nav}</a>`).join(' · ')}</p>
       </div>
@@ -369,6 +378,172 @@ ${contactSection()}`;
   });
 }
 
+// ---------- Town pages (/areas/<town>/) ----------
+// One page per town Rich wants to be found for. Keep each one about that town: how far it is,
+// the villages round it and its homes. No invented jobs, reviews or prices.
+// Drive times are rough guides from Yeovil.
+// Yeovil itself has no town page: the home page is the Yeovil page.
+const TOWN_PAGES = [
+  {
+    name: 'Sherborne', county: 'Dorset', council: 'Dorset Council', drive: 'about 15 minutes',
+    title: 'Handyman in Sherborne: Carpentry, Building Work and Odd Jobs',
+    description: `Handyman in Sherborne, Dorset. Carpentry, small building jobs and odd jobs by Gary, a builder for 25 years. ${SITE.hourly} an hour or ${SITE.daily} a day. Free quotes.`,
+    lead: 'Carpentry, small building jobs and odd jobs for homes in Sherborne and the villages around it.',
+    intro: [
+      'Sherborne is just over the Dorset border, about 15 minutes from Yeovil along the A30. It is one of the closest towns we cover, so a visit for a small job is no trouble.',
+      'Gary has been a builder for 25 years. Whether it is a sticking door, a new set of shelves or a garden wall that needs repointing, he can take it on.',
+    ],
+    homes: [
+      'Much of the old centre of Sherborne, around the Abbey and Cheap Street, is built of warm golden stone, and a lot of it is in a conservation area. Around the edge of the town there are newer estates as well.',
+      'Older stone houses often have doors and floors that have settled over the years, and walls that are not quite straight. Newer homes tend to need the everyday jobs: shelves, doors, flat-pack and fences.',
+    ],
+    permission: 'If your home is listed, or in the conservation area, some changes need permission from Dorset Council first. It is worth checking before the work starts.',
+    villages: ['Milborne Port', 'Bradford Abbas', 'Thornford', 'Yetminster', 'Nether Compton', 'Longburton', 'Castleton'],
+    faq: [
+      ['Is Sherborne in your area?', 'Yes. Sherborne is about 15 minutes from Yeovil and well inside our area.'],
+    ],
+  },
+  {
+    name: 'Castle Cary', county: 'Somerset', council: 'Somerset Council', drive: 'about 25 minutes',
+    title: 'Handyman in Castle Cary: Carpentry, Building Work and Odd Jobs',
+    description: `Handyman in Castle Cary, Somerset. Carpentry, small building jobs and odd jobs by Gary, a builder for 25 years. ${SITE.hourly} an hour or ${SITE.daily} a day. Free quotes.`,
+    lead: 'Carpentry, small building jobs and odd jobs for homes in Castle Cary, Ansford and the villages nearby.',
+    intro: [
+      'Castle Cary is a small market town north-east of Yeovil, about 25 minutes away by the A359 through Sparkford. It is inside our area, along with Ansford and the Cadburys.',
+      'Gary has been a builder for 25 years. He takes on the jobs that are too small for a building firm but need someone who knows what they are doing.',
+    ],
+    homes: [
+      'The middle of Castle Cary, around the High Street, Fore Street and the old round lock-up on Bailey Hill, is mostly older houses and cottages in local stone. Ansford and the edges of the town have more modern homes.',
+      'Cottages can bring their own jobs, such as low doorways, old timber and walls that are not quite square. Newer houses usually need the everyday jobs: shelves, doors, flat-pack, sheds and fences.',
+    ],
+    permission: 'If your home is listed, or in the conservation area, some changes need permission from Somerset Council first. It is worth checking before the work starts.',
+    villages: ['Ansford', 'Galhampton', 'North Cadbury', 'South Cadbury', 'Sparkford', 'Alford', 'Lovington'],
+    faq: [
+      ['Is Castle Cary too far for a small job?', 'No. Castle Cary is inside our area. If you have a few small jobs, it is worth putting them all in one enquiry so Gary can do them in one visit.'],
+    ],
+  },
+  {
+    name: 'Somerton', county: 'Somerset', council: 'Somerset Council', drive: 'about 25 minutes',
+    title: 'Handyman in Somerton: Carpentry, Building Work and Odd Jobs',
+    description: `Handyman in Somerton, Somerset. Carpentry, small building jobs and odd jobs by Gary, a builder for 25 years. ${SITE.hourly} an hour or ${SITE.daily} a day. Free quotes.`,
+    lead: 'Carpentry, small building jobs and odd jobs for homes in Somerton, Langport and the villages in between.',
+    intro: [
+      'Somerton is north-west of Yeovil, about 25 minutes away through Ilchester. We cover the town and the villages around it, out as far as Langport.',
+      'Gary has been a builder for 25 years. From hanging a door to repairing a garden wall, he can turn his hand to most jobs around the home.',
+    ],
+    homes: [
+      'Somerton is the old market town that gave Somerset its name. The streets around the Market Place and the market cross are lined with old stone houses, and much of the centre is a conservation area. There are newer homes on the edges of the town too.',
+      'Old stone walls, worn steps and doors that have dropped are common in older houses. Newer homes tend to need the everyday jobs: shelves, doors, flat-pack, sheds and fences.',
+    ],
+    permission: 'If your home is listed, or in the conservation area, some changes need permission from Somerset Council first. It is worth checking before the work starts.',
+    villages: ['Langport', 'Kingsdon', 'Charlton Adam', 'Charlton Mackrell', 'Keinton Mandeville', 'Long Sutton', 'Compton Dundon', 'Ilchester'],
+    faq: [
+      ['Do you cover the villages around Somerton?', 'Yes. We cover the villages between Somerton, Langport and Ilchester. If you are not sure, ask in the form.'],
+    ],
+  },
+  {
+    name: 'Henstridge', county: 'Somerset', council: 'Somerset Council', drive: 'about 25 minutes',
+    title: 'Handyman in Henstridge: Carpentry, Building Work and Odd Jobs',
+    description: `Handyman in Henstridge, near the Dorset border. Carpentry, small building jobs and odd jobs by Gary, a builder for 25 years. ${SITE.hourly} an hour or ${SITE.daily} a day.`,
+    lead: 'Carpentry, small building jobs and odd jobs for homes in Henstridge, Templecombe and Stalbridge.',
+    intro: [
+      'Henstridge is a village on the Somerset and Dorset border, east of Yeovil. It is about 25 minutes away, along the A30 through Sherborne and Milborne Port.',
+      'Gary has been a builder for 25 years. He does the carpentry, building and repair jobs that are too small for a building firm.',
+    ],
+    homes: [
+      'Henstridge has a mix of older stone cottages in the old part of the village and newer houses built in the last few decades. Many homes have good-sized gardens.',
+      'That means a mix of jobs: sheds, gates, fences and garden walls outside, and doors, shelves and flat-pack inside. Older cottages can also have doors and floors that have moved over the years.',
+    ],
+    permission: 'If your home is listed, some changes need permission from Somerset Council first. It is worth checking before the work starts.',
+    villages: ['Templecombe', 'Stalbridge', 'Milborne Port', 'Yenston', 'Horsington', 'Abbas Combe', 'Bowden'],
+    faq: [
+      ['Do you cover Stalbridge and Templecombe as well?', 'Yes. Both are close to Henstridge and inside our area.'],
+    ],
+  },
+];
+const TOWN_PAGE_NAMES = TOWN_PAGES.map((t) => t.name);
+
+function townPage(t) {
+  const urlPath = `/areas/${townSlug(t.name)}/`;
+  const others = TOWN_PAGES.filter((o) => o !== t);
+  const body = `    <section class="banner">
+      <div class="wrap">
+        <p class="crumbs"><a href="/">Home</a> › <a href="/areas/">Areas we cover</a> › ${t.name}</p>
+        <h1>Handyman in ${t.name}</h1>
+        <p class="lead">${t.lead}</p>
+        <div class="btn-row"><a class="btn" href="#contact">Get a free quote</a></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <h2>Carpentry, building work and odd jobs in ${t.name}</h2>
+        ${t.intro.map((p) => `<p class="section-intro">${p}</p>`).join('\n        ')}
+        <div class="grid grid-3">
+${SERVICES.map((s) => `          <div class="card">${ICON[s.icon]}<h3>${s.nav}</h3><p>${s.card}</p><a class="more" href="/${s.slug}/">More about ${s.nav.toLowerCase()} →</a></div>`).join('\n')}
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="wrap">
+        <h2>Homes in ${t.name}</h2>
+        ${t.homes.map((p) => `<p class="section-intro">${p}</p>`).join('\n        ')}
+        <p class="section-intro">${t.permission}</p>
+        <h3 style="margin-top:24px">Things that help Gary give you a price</h3>
+        ${ticks(['Roughly how old the house is', 'What needs doing, and where in the house or garden', 'Whether you already have the materials', 'Any dates that suit you, or don\'t'])}
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <h2>Villages near ${t.name}</h2>
+        <p class="section-intro">As well as ${t.name} itself, we cover the villages around it, including:</p>
+        ${towns(t.villages)}
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="wrap">
+        <h2>Prices</h2>
+        <p class="section-intro">The same prices in ${t.name} as in Yeovil.</p>
+        ${priceBoxes()}
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <h2>Questions</h2>
+        <div class="faq">
+          ${t.faq.map(([q, a]) => `<details><summary>${q}</summary><div><p>${a}</p></div></details>`).join('\n          ')}
+          <details><summary>How far is ${t.name} from Yeovil?</summary><div><p>${t.name} is ${t.drive} by car from Yeovil. We cover homes within about 30 minutes.</p></div></details>
+          <details><summary>How much do you charge?</summary><div><p>${SITE.hourly} an hour or ${SITE.daily} for a full day. Quotes are free.</p></div></details>
+          <details><summary>Who does the work?</summary><div><p>Gary, our main contractor. He has been a builder for 25 years.</p></div></details>
+        </div>
+        <p style="margin-top:24px">Other towns we cover: ${others.map((o) => `<a href="/areas/${townSlug(o.name)}/">${o.name}</a>`).join(' · ')} · <a href="/">Yeovil</a> · <a href="/areas/">all areas</a></p>
+      </div>
+    </section>
+
+${contactSection(`Get a free quote in ${t.name}`)}`;
+  return page({
+    urlPath, title: t.title, description: t.description, body,
+    schema: [{
+      '@context': 'https://schema.org', '@type': 'Service', name: `Handyman in ${t.name}`,
+      serviceType: 'Handyman: carpentry, building work and odd jobs', description: t.description, url: SITE.url + urlPath,
+      provider: { '@id': ORG_ID },
+      areaServed: [{ '@type': 'City', name: t.name, containedInPlace: { '@type': 'AdministrativeArea', name: t.county } },
+        ...t.villages.map((v) => ({ '@type': 'Place', name: v }))],
+    }, {
+      '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: SITE.url + '/' },
+        { '@type': 'ListItem', position: 2, name: 'Areas we cover', item: SITE.url + '/areas/' },
+        { '@type': 'ListItem', position: 3, name: t.name, item: SITE.url + urlPath },
+      ],
+    }],
+  });
+}
+
 // ---------- Home ----------
 function homePage() {
   const title = 'Handyman in Yeovil: Carpentry, Building Work and Odd Jobs';
@@ -376,7 +551,7 @@ function homePage() {
   const body = `    <section class="hero">
       <div class="wrap">
         <div>
-          <h1>Carpentry, building work and odd jobs in <span class="accent">Yeovil</span></h1>
+          <h1>Handyman in <span class="accent">Yeovil</span> for carpentry, building work and odd jobs</h1>
           <p class="lead">Gary has been a builder for 25 years. From hanging a door to a small building job, he can turn his hand to most things around the home.</p>
           <ul class="facts">
             <li>${SITE.hourly} an hour</li>
@@ -487,7 +662,8 @@ function areasPage() {
         </div>
       </div>
       <div class="wrap">
-        <p style="margin-top:30px">These are the main towns and villages. We also cover the villages in between. If you are not sure whether you are in our area, ask in the form below.</p>
+        <p style="margin-top:30px">Towns with their own page: ${TOWN_PAGES.map((t) => `<a href="/areas/${townSlug(t.name)}/">${t.name}</a>`).join(' · ')}.</p>
+        <p style="margin-top:12px">These are the main towns and villages. We also cover the villages in between. If you are not sure whether you are in our area, ask in the form below.</p>
       </div>
     </section>
 
@@ -565,6 +741,7 @@ const files = {
   '404.html': notFound.replace('href="#contact">Get a free quote', 'href="/#contact">Get a free quote'),
 };
 for (const s of SERVICES) files[`${s.slug}/index.html`] = servicePage(s);
+for (const t of TOWN_PAGES) files[`areas/${townSlug(t.name)}/index.html`] = townPage(t);
 // Text pages have no form either.
 for (const k of ['privacy/index.html', 'thank-you/index.html']) {
   files[k] = files[k].replace('href="#contact">Get a free quote', 'href="/#contact">Get a free quote');
@@ -578,7 +755,7 @@ for (const [rel, html] of Object.entries(files)) {
 
 // Sitemap: every indexable page.
 const today = new Date().toISOString().slice(0, 10);
-const urls = ['/', ...SERVICES.map((s) => `/${s.slug}/`), '/areas/', '/privacy/'];
+const urls = ['/', ...SERVICES.map((s) => `/${s.slug}/`), '/areas/', ...TOWN_PAGES.map((t) => `/areas/${townSlug(t.name)}/`), '/privacy/'];
 fs.writeFileSync(path.join(OUT, 'sitemap.xml'),
   '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
   urls.map((u) => `  <url><loc>${SITE.url}${u}</loc><lastmod>${today}</lastmod></url>`).join('\n') + '\n</urlset>\n');
