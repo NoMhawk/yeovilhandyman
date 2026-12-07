@@ -257,7 +257,7 @@ p + p { margin-top: 0.9em; }
 /* Footer */
 .site-footer { background: var(--darker); color: #c9ced4; padding: 48px 0 30px; font-size: 0.95rem; }
 .site-footer .cols { display: grid; gap: 28px; }
-@media (min-width: 760px) { .site-footer .cols { grid-template-columns: 1.4fr 1fr 1fr; } }
+@media (min-width: 760px) { .site-footer .cols { grid-template-columns: 1.4fr 1fr 1fr 1fr; } }
 .site-footer h2 { color: #fff; font-size: 1rem; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.06em; }
 .site-footer ul { list-style: none; }
 .site-footer li { margin-bottom: 6px; }
@@ -285,3 +285,4 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
 .about .ticks { margin-top: 18px; }
 @media (max-width: 899px) { .about-art { display: none; } }
 .hero-art svg, .about-art svg { width: 100%; height: auto; }
+.towns a { font-weight: 700; }
