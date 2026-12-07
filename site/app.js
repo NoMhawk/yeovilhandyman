@@ -1,5 +1,6 @@
-// Mobile menu. No tracking, no third-party code.
+// Mobile menu and the phone "Get a free quote" bar. No tracking, no third-party code.
 (function () {
+  quoteBar();
   var hamburger = document.querySelector('#header .hamburger');
   var menu = document.getElementById('nav-menu');
   if (!hamburger || !menu) return;
@@ -23,3 +24,20 @@
     if (e.key === 'Escape') setOpen(false);
   });
 })();
+
+// Show the "Get a free quote" bar on phones only once the first quote button
+// has scrolled off screen, and hide it again when the form is in view.
+function quoteBar() {
+  var bar = document.querySelector('.quote-bar');
+  var form = document.getElementById('contact');
+  var first = document.querySelector('main a.btn[href="#contact"]');
+  if (!bar || !form || !('IntersectionObserver' in window)) return;
+  var seen = {};
+  var watch = [form];
+  if (first) watch.push(first);
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { seen[e.target === form ? 'form' : 'first'] = e.isIntersecting; });
+    bar.classList.toggle('show', !seen.form && !seen.first);
+  });
+  watch.forEach(function (el) { io.observe(el); });
+}
