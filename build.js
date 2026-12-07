@@ -265,8 +265,8 @@ const SERVICES = [
   {
     slug: 'carpentry', nav: 'Carpentry', icon: 'carpentry',
     title: 'Carpenter in Yeovil: Doors, Shelving, Sheds and More | Yeovil Handyman',
-    description: `Carpentry in Yeovil by Gary, a builder for 25 years. Doors, skirting, shelving, cupboards, sheds, gates and fence repairs. ${SITE.hourly} an hour or ${SITE.daily} a day.`,
-    h1: 'Carpentry in Yeovil',
+    description: `Carpenter in Yeovil: carpentry by Gary, a builder for 25 years. Doors, skirting, shelving, cupboards, sheds, gates and fence repairs. ${SITE.hourly} an hour or ${SITE.daily} a day.`,
+    h1: 'Carpenter in Yeovil',
     lead: 'Doors, shelves, cupboards, sheds and gates, done properly by a builder with 25 years of experience.',
     card: 'Doors, skirting, shelving, cupboards, sheds, gates and fence repairs.',
     jobs: ['Hanging new internal doors and fixing doors that stick', 'Fitting skirting boards, architrave and door frames',
@@ -281,9 +281,9 @@ const SERVICES = [
   },
   {
     slug: 'building-work', nav: 'Building work', icon: 'building',
-    title: 'Builder in Yeovil for Small Building Jobs and Repairs | Yeovil Handyman',
+    title: 'Builder in Yeovil: Small Building Jobs, Repairs and Home Improvements',
     description: `Small building jobs and repairs in Yeovil by Gary, a builder for 25 years. Brickwork, walls, paths, plaster patching and home improvements. ${SITE.hourly} an hour or ${SITE.daily} a day.`,
-    h1: 'Building work in Yeovil',
+    h1: 'Building work and home improvements in Yeovil',
     lead: 'Small building jobs, repairs and home improvements, from a builder with 25 years of experience.',
     card: 'Brickwork repairs, garden walls, paths, plaster patching and small alterations.',
     jobs: ['Brickwork repairs and repointing', 'Small garden walls', 'Patio and path repairs', 'Concrete bases for sheds',
@@ -549,7 +549,7 @@ function homePage() {
   const body = `    <section class="hero">
       <div class="wrap">
         <div>
-          <h1>Carpentry, building work and odd jobs in <span class="accent">Yeovil</span></h1>
+          <h1>Handyman in <span class="accent">Yeovil</span> for carpentry, building work and odd jobs</h1>
           <p class="lead">Gary has been a builder for 25 years. From hanging a door to a small building job, he can turn his hand to most things around the home.</p>
           <ul class="facts">
             <li>${SITE.hourly} an hour</li>
