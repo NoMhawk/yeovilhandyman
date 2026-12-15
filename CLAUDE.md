@@ -40,7 +40,7 @@ Website for Yeovil Handyman, Yeovil, Somerset. Live at **https://yeovilhandyman.
 - Custom domains on the Pages project: `yeovilhandyman.com` and `www.yeovilhandyman.com`. Cloudflare made the proxied DNS records for them.
 - Redirect rule "www to bare domain": `https://www.yeovilhandyman.com/*` → `https://yeovilhandyman.com/${1}`. It is a 301 and keeps the query string.
 - Always Use HTTPS: on.
-- Moved from GitHub Pages on 26 Nov 2026 (GitHub Pages is now disabled on the repo), after the domain's DNS moved from Fasthosts to Cloudflare the same day (records in `D:\storage\Claude\Move Domains\yeovilhandyman.com\`). The old GitHub Pages DNS was:
+- Moved from GitHub Pages on 26 Nov 2026 (GitHub Pages is now disabled on the repo), after the domain's DNS moved from Fasthosts to Cloudflare the same day (records in `D:\Claude\Website-Manager\move-domains\yeovilhandyman.com\`). The old GitHub Pages DNS was:
   - apex A records 185.199.108.153, .109, .110, .111
   - `www` CNAME `nomhawk.github.io`
   - To undo, put those back as DNS only, restore the `CNAME` file and the root layout, and turn GitHub Pages back on.
@@ -80,7 +80,7 @@ All of these are DNS only in Cloudflare. Don't change them. Don't turn on Cloudf
 - The AI-generated "project photos" were removed on 28 Nov 2026, because they carried a "Grok" watermark and claimed jobs that weren't done. Add real job photos when Rich has them.
 - No home address, phone number or WhatsApp on the site, at Rich's request (26 Nov 2026).
 - Search results and link previews (26 Nov 2026, Rich chose a branded card):
-  - `favicon.ico`, `apple-touch-icon.png`, `icon-192/512.png`, `logo-512.png` and `og-image.png` (dark card: YH, "Yeovil Handyman", "Home repairs and maintenance in Yeovil") are made from `favicon.svg` by `python "D:\storage\Claude\Move Domains\tools\make_icons.py" --svg site/favicon.svg --out site --bg "#1f262e" --accent "#ff4d6a" --card-title "Yeovil Handyman" --card-sub "Home repairs and maintenance in Yeovil"`.
+  - `favicon.ico`, `apple-touch-icon.png`, `icon-192/512.png`, `logo-512.png` and `og-image.png` (dark card: YH, "Yeovil Handyman", "Home repairs and maintenance in Yeovil") are made from `favicon.svg` by `python "D:\Claude\Website-Manager\move-domains\tools\make_icons.py" --svg site/favicon.svg --out site --bg "#1f262e" --accent "#ff4d6a" --card-title "Yeovil Handyman" --card-sub "Home repairs and maintenance in Yeovil"`.
   - The tags in each page's `<!-- search-appearance -->` block are now written by `build.js` (since 28 Nov 2026). Don't run `search_tags.py` here: the next build would overwrite its output.
   - The link-preview card subtitle still says "Home repairs and maintenance in Yeovil". To change it, rerun `make_icons.py` with a new `--card-sub`.
-  - Check it live: `node "D:\storage\Claude\Check Sites\scripts\search-appearance.mjs" yeovilhandyman.com`.
+  - Check it live: `node "D:\Claude\Website-Manager\check-sites\scripts\search-appearance.mjs" yeovilhandyman.com`.
